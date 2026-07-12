@@ -36,8 +36,8 @@ EHLFG.locales.enUS = {
     ["PING_NO_CHANNEL"] = "cannot ping: sync channel not joined yet.",
 
     -- community message
-    ["COMMUNITY_NEW"] = "community message received from %s - open the browser to read it.",
-    ["COMMUNITY_LABEL"] = "|cffffd700Community message from %s:|r",
+    ["COMMUNITY_NEW"] = "community message from the EHLFG authors [%s] - open the browser to read it.",
+    ["COMMUNITY_LABEL"] = "|cffffd700Community message from EHLFG authors. [%s]:|r",
     ["MOTD_AUTHOR_ONLY"] = "only the community author can publish messages.",
     ["MOTD_USAGE"] = "usage: /ehlfg motd <text up to 220 chars> | /ehlfg motd clear",
     ["MOTD_SENT"] = "community message broadcast (late joiners get it while you are online).",
