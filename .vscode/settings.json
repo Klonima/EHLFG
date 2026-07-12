@@ -1,44 +1,43 @@
 {
     "Lua.runtime.version": "Lua 5.1",
-    "Lua.workspace.library": [],
+    "Lua.workspace.library": [
+        "~\\.vscode\\extensions\\ketho.wow-api-0.22.3\\Annotations\\Core"
+    ],
     "Lua.diagnostics.globals": [
         "EHLFG",
         "EHLFGDB",
         "SLASH_EHLFG1",
         "SlashCmdList",
-        "CreateFrame",
         "UIParent",
         "Minimap",
         "GameTooltip",
         "DEFAULT_CHAT_FRAME",
-        "GetTime",
-        "GetLocale",
-        "UnitName",
-        "UnitHealthMax",
-        "IsInGuild",
         "GetNumPartyMembers",
         "GetNumRaidMembers",
-        "JoinChannelByName",
-        "GetChannelList",
-        "GetChannelName",
         "SendChatMessage",
         "SendAddonMessage",
         "ChatFrame_AddMessageEventFilter",
         "ChatFrame_RemoveChannel",
         "ChatFrame_SendTell",
         "NUM_CHAT_WINDOWS",
-        "PlaySound",
-        "GetCursorPosition",
         "PanelTemplates_SetNumTabs",
         "PanelTemplates_SetTab",
         "PanelTemplates_TabResize",
         "UISpecialFrames",
-        "InviteUnit",
-        "strtrim",
-        "tinsert",
-        "wipe"
+        "InviteUnit"
     ],
     "Lua.workspace.checkThirdParty": false,
     "files.encoding": "utf8",
-    "files.insertFinalNewline": true
+    "files.insertFinalNewline": true,
+    "Lua.runtime.builtin": {
+        "basic": "disable",
+        "debug": "disable",
+        "io": "disable",
+        "math": "disable",
+        "os": "disable",
+        "package": "disable",
+        "string": "disable",
+        "table": "disable",
+        "utf8": "disable"
+    }
 }

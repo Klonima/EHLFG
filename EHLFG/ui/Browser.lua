@@ -546,6 +546,35 @@ local function buildBrowser()
     local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -6, -6)
 
+    -- community banner: hidden strip attached above the window; only shows
+    -- when a message from the community author is active (core/Community.lua)
+    local banner = CreateFrame("Frame", nil, f)
+    banner:SetPoint("BOTTOMLEFT", f, "TOPLEFT", 10, -6)
+    banner:SetPoint("BOTTOMRIGHT", f, "TOPRIGHT", -10, -6)
+    banner:SetHeight(40)
+    banner:SetBackdrop({
+        bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
+        edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+        tile = true, tileSize = 16, edgeSize = 12,
+        insets = { left = 3, right = 3, top = 3, bottom = 3 },
+    })
+    banner:SetBackdropColor(0.25, 0.15, 0, 0.95)
+    banner:SetBackdropBorderColor(1, 0.82, 0)
+    banner.text = banner:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    banner.text:SetPoint("TOPLEFT", banner, "TOPLEFT", 8, -6)
+    banner.text:SetPoint("BOTTOMRIGHT", banner, "BOTTOMRIGHT", -24, 6)
+    banner.text:SetJustifyH("LEFT")
+    banner.text:SetJustifyV("TOP")
+    local bannerClose = CreateFrame("Button", nil, banner, "UIPanelCloseButton")
+    bannerClose:SetWidth(24)
+    bannerClose:SetHeight(24)
+    bannerClose:SetPoint("TOPRIGHT", banner, "TOPRIGHT", -1, -1)
+    bannerClose:SetScript("OnClick", function()
+        EHLFG.Community.Dismiss()
+    end)
+    banner:Hide()
+    f.communityBanner = banner
+
     f.searchPanel = buildSearchPanel(f)
     f.createPanel = buildCreatePanel(f)
     f.worldPanel = buildWorldPanel(f)
@@ -696,11 +725,26 @@ function EHLFG.OnWorldChatChanged()
     EHLFG.RefreshWorld()
 end
 
+function EHLFG.RefreshCommunityBanner()
+    if not browser then
+        return
+    end
+    local b = browser.communityBanner
+    local m = EHLFG.Community.Current()
+    if m and not EHLFG.Community.IsDismissed() then
+        b.text:SetText(EHLFG.L["COMMUNITY_LABEL"]:format(m.from) .. " " .. m.text)
+        b:Show()
+    else
+        b:Hide()
+    end
+end
+
 function EHLFG.ToggleBrowser()
     if not browser then
         browser = buildBrowser()
         Ls.RequestAll()
         EHLFG.RefreshBrowser()
+        EHLFG.RefreshCommunityBanner()
         return
     end
     if browser:IsShown() then
@@ -709,5 +753,6 @@ function EHLFG.ToggleBrowser()
         browser:Show()
         Ls.RequestAll()
         EHLFG.RefreshBrowser()
+        EHLFG.RefreshCommunityBanner()
     end
 end

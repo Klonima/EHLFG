@@ -86,6 +86,18 @@ SlashCmdList["EHLFG"] = function(input)
                 EHLFG.Print(L["LOCALE_UNKNOWN"]:format(rest, table.concat(names, ", ")))
             end
         end
+    elseif cmd == "motd" then
+        if not EHLFG.Community.IsAuthor() then
+            EHLFG.Print(L["MOTD_AUTHOR_ONLY"])
+        elseif rest == "" then
+            EHLFG.Print(L["MOTD_USAGE"])
+        elseif rest:lower() == "clear" then
+            EHLFG.Community.Publish("")
+            EHLFG.Print(L["MOTD_CLEARED"])
+        else
+            EHLFG.Community.Publish(rest)
+            EHLFG.Print(L["MOTD_SENT"])
+        end
     elseif cmd == "test" then
         EHLFG.ToggleDebugUI()
     elseif cmd == "" then

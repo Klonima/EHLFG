@@ -10,6 +10,7 @@ locales\enUS.lua
 core\Locale.lua
 core\Transport.lua
 core\Listings.lua
+core\Community.lua
 core\WorldScan.lua
 core\Main.lua
 core\DebugUI.lua
