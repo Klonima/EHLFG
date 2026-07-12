@@ -1,0 +1,17 @@
+## Interface: 30300
+## Title: EHLFG
+## Notes: EbonHold Looking For Group - community group finder for content outside the normal LFG tool
+## Author: Klonima
+## Version: 0.2.0
+## SavedVariables: EHLFGDB
+
+core\Core.lua
+locales\enUS.lua
+core\Locale.lua
+core\Transport.lua
+core\Listings.lua
+core\WorldScan.lua
+core\Main.lua
+core\DebugUI.lua
+ui\Browser.lua
+ui\Minimap.lua
