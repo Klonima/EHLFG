@@ -21,7 +21,7 @@ overlay:SetPoint("TOPLEFT", btn, "TOPLEFT", 0, 0)
 local icon = btn:CreateTexture(nil, "BACKGROUND")
 icon:SetWidth(20)
 icon:SetHeight(20)
-icon:SetTexture("Interface\\Icons\\INV_Misc_GroupLooking")
+icon:SetTexture("Interface\\Icons\\achievement_character_bloodelf_female")
 icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
 icon:SetPoint("CENTER", btn, "CENTER", 0, 1)
 
