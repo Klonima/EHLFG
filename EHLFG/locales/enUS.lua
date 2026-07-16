@@ -35,13 +35,13 @@ EHLFG.locales.enUS = {
     ["PONG_RECEIVED"] = "PONG from %s (%.1fs, v%s)",
     ["PING_NO_CHANNEL"] = "cannot ping: sync channel not joined yet.",
 
-    -- community message
-    ["COMMUNITY_NEW"] = "community message from the EHLFG authors [%s] - open the browser to read it.",
-    ["COMMUNITY_LABEL"] = "|cffffd700Community message from EHLFG authors. [%s]:|r",
-    ["MOTD_AUTHOR_ONLY"] = "only the community author can publish messages.",
-    ["MOTD_USAGE"] = "usage: /ehlfg motd <text up to 220 chars> | /ehlfg motd clear",
-    ["MOTD_SENT"] = "community message broadcast (late joiners get it while you are online).",
+    -- community message (signature-verified, see core/Crypto.lua)
+    ["COMMUNITY_NEW"] = "verified community message from the EHLFG authors - open the browser to read it.",
+    ["COMMUNITY_LABEL"] = "|cffffd700Community message from the EHLFG authors:|r",
+    ["MOTD_USAGE"] = "usage: /ehlfg motd <signed message from tools/motd-tool.ps1> - works from any character; only correctly signed messages are accepted.",
+    ["MOTD_SENT"] = "signed community message broadcast (late joiners get it while this character is online).",
     ["MOTD_CLEARED"] = "community message cleared network-wide.",
+    ["MOTD_INVALID"] = "message rejected (%s) - only messages signed with the EHLFG private key are accepted.",
 
     -- update notice
     ["UPDATE_AVAILABLE"] = "|cff00ff00a new version is out!|r v%s is available (you have v%s) — download it here:",

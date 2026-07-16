@@ -732,7 +732,7 @@ function EHLFG.RefreshCommunityBanner()
     local b = browser.communityBanner
     local m = EHLFG.Community.Current()
     if m and not EHLFG.Community.IsDismissed() then
-        b.text:SetText(EHLFG.L["COMMUNITY_LABEL"]:format(m.from) .. " " .. m.text)
+        b.text:SetText(EHLFG.L["COMMUNITY_LABEL"] .. " " .. m.text)
         b:Show()
     else
         b:Hide()

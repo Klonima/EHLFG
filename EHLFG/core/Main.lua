@@ -87,16 +87,17 @@ SlashCmdList["EHLFG"] = function(input)
             end
         end
     elseif cmd == "motd" then
-        if not EHLFG.Community.IsAuthor() then
-            EHLFG.Print(L["MOTD_AUTHOR_ONLY"])
-        elseif rest == "" then
+        if rest == "" then
             EHLFG.Print(L["MOTD_USAGE"])
-        elseif rest:lower() == "clear" then
-            EHLFG.Community.Publish("")
-            EHLFG.Print(L["MOTD_CLEARED"])
         else
-            EHLFG.Community.Publish(rest)
-            EHLFG.Print(L["MOTD_SENT"])
+            local ok, info = EHLFG.Community.PublishSigned(rest)
+            if not ok then
+                EHLFG.Print(L["MOTD_INVALID"]:format(tostring(info)))
+            elseif info == "" then
+                EHLFG.Print(L["MOTD_CLEARED"])
+            else
+                EHLFG.Print(L["MOTD_SENT"])
+            end
         end
     elseif cmd == "test" then
         EHLFG.ToggleDebugUI()

@@ -1,4 +1,6 @@
-tools/
+tools/*
+!tools/*.ps1
+keys/
 *.zip
 .DS_Store
 Thumbs.db

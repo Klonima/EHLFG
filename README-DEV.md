@@ -50,6 +50,34 @@ Cero warnings antes de commitear. Si usas una API de WoW nueva, agrégala a
 - Versionado: subir `EHLFG.VERSION` (Core.lua) **y** `## Version` (toc) juntos;
   el envelope difunde la versión (aviso de update automático en la red)
 
+## Mensaje de comunidad firmado (MOTD)
+
+El banner de comunidad se autentica con **firma RSA-768 + SHA-256**, no con el
+nombre del personaje: el addon solo lleva la llave PÚBLICA
+(`EHLFG/core/Crypto.lua`) y verifica cada mensaje antes de mostrarlo. Un addon
+reempaquetado no puede falsificar mensajes que acepten las instalaciones
+legítimas. Se puede publicar desde CUALQUIER personaje.
+
+Flujo (fuera del juego, PowerShell):
+
+```
+tools\motd-tool.ps1 sign "Texto de hasta 70 bytes"   # -Days N (default 14)
+tools\motd-tool.ps1 clear                            # borra el banner en la red
+```
+
+Pega el comando `/ehlfg motd <blob>` que imprime (queda en el portapapeles).
+
+- La llave privada vive en `keys\motd_private.json` — **gitignorada, NUNCA
+  commitear, hacer backup**. Si se pierde hay que regenerar (`keygen -Force`) y
+  publicar update del addon con la nueva llave pública.
+- Anti-replay: cada mensaje lleva `issued` (los clientes ignoran mensajes más
+  viejos que el último aceptado) y `expiry` (caducidad automática; limita el
+  replay contra instalaciones nuevas).
+- Formato de red (`MOTD2`): `issued~expiry~firmaB64~texto`; la firma cubre
+  `EHLFG-MOTD2|issued|expiry|texto`.
+- Tests offline (Lua 5.1 standalone + stubs de WoW), desde la raíz del repo:
+  `tools\lua\lua5.1.exe tests\test_crypto.lua` y `...\test_community.lua`
+
 ## Release (GitHub)
 
 1. Sube versión en Core.lua + toc, commit

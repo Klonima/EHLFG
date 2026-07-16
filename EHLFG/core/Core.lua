@@ -1,16 +1,11 @@
 -- EHLFG Core: namespace, saved variables, logging, announce cooldown state.
 
 EHLFG = EHLFG or {}
-EHLFG.VERSION = "0.2.0"
+EHLFG.VERSION = "0.3.0"
 EHLFG.PROTOCOL = 2
 EHLFG.locales = {}
 
--- >>> EDIT ME: set your real GitHub repo before publishing <<<
-EHLFG.UPDATE_URL = "https://github.com/YOURNAME/EHLFG/releases"
-
--- characters trusted to publish community messages (server-stamped sender
--- names cannot be spoofed on a single realm; add your alts here if needed)
-EHLFG.COMMUNITY_AUTHORS = { Klonima = true }
+EHLFG.UPDATE_URL = "https://github.com/Klonima/EHLFG/releases"
 
 local DEFAULTS = {
     channel = "ehlfg",
